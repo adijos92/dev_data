@@ -1,0 +1,39 @@
+I want to keep only 1 record of each name in the same table or delete multiple records from same table
+Employee Name
+alex
+Rom
+Sam
+alex
+Rom
+Kim
+
+create or replace table emp
+as select distinct (employee_name) from emp;
+
+delete from employee where name(
+select name,count(*) from employees having count(*)>1;
+
+ 
+employee_name	          usage_time				resource_type	units_used
+Alice			2024-03-01 09:00:00		Printer			12
+Alice			2024-03-03 10:00:00		Printer			8
+Alice			2024-03-05 11:00:00		Printer			10
+Bob				2024-03-01 14:30:00		Printer		5
+Bob				2024-03-02 09:20:00		Printer		7
+Bob				2024-03-04 08:15:00		Printer		9
+Charlie			2024-03-02 12:00:00		Printer			15
+Charlie			2024-03-05 13:45:00		Printer			20
+ 	 	 
+ 	 	 
+ 	 	 
+For each employee, calculate the rolling average of resource usage over their last 3 visits.
+
+select employee_name,usage_time,resource_type,units_used,avg(units_used) over(partition by employee_name order by usage_time) as rows between 2 preceding and current rows 
+) from employees order by usage_time
+-
+ 	 	 
+ 	 	 
+ 
+ 
+
+
